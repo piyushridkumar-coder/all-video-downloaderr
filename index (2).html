@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="All Video Downloader — एक सरल, मोबाइल-फ्रेंडली वीडियो लिंक टूल। केवल अपने या डाउनलोड की अनुमति वाले वीडियो के लिए आधिकारिक विकल्प इस्तेमाल करें।">
+  <meta name="robots" content="index, follow">
+  <meta name="googlebot" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="All Video Downloader">
+  <meta property="og:description" content="Simple, fast and mobile-friendly video link toolkit.">
+  <meta name="twitter:card" content="summary">
+  <title>All Video Downloader | Simple Video Link Toolkit</title>
+
+  <!--
+    PUBLICATION NOTES:
+    1) Upload this file to the root of your GitHub Pages repository as index.html.
+    2) After your site has a live URL, add that exact URL as the canonical URL
+       and submit the site in Google Search Console.
+    3) Add the official AdSense script only after your AdSense account/site is approved.
+       Do not paste random ad scripts or publisher IDs here.
+  -->
+
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:linear-gradient(145deg,#101827,#172c46);color:#f8fafc;min-height:100vh;display:flex;flex-direction:column}
+    .wrap{width:min(720px,92%);margin:auto;padding:28px 0 42px}
+    .brand{display:flex;align-items:center;gap:12px;margin:12px 0 34px}
+    .logo{width:46px;height:46px;border-radius:14px;background:#22c55e;display:grid;place-items:center;font-size:24px;color:#06210f;font-weight:900;flex:none}
+    .brand strong{font-size:18px;letter-spacing:.5px}
+    .brand small{display:block;color:#9fb0c5;margin-top:2px}
+    .hero{text-align:center;margin-bottom:26px}
+    .tag{display:inline-block;border:1px solid #35516f;border-radius:99px;padding:6px 12px;color:#b7d4f4;font-size:12px}
+    .hero h1{font-size:clamp(30px,7vw,46px);line-height:1.12;margin:16px 0 10px}
+    .hero h1 span{color:#4ade80}
+    .hero p{color:#b6c4d5;line-height:1.6;margin:0 auto;max-width:520px}
+    .panel{background:#fff;color:#172033;border-radius:22px;padding:22px;box-shadow:0 20px 60px #0005}
+    .platforms{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:18px}
+    .platforms span{background:#edf2f7;border-radius:99px;padding:8px 12px;font-size:13px;font-weight:650}
+    .field-label{font-size:14px;font-weight:700;display:block;margin-bottom:9px}
+    .inputrow{display:flex;gap:8px}
+    .inputrow input{min-width:0;flex:1;border:1px solid #d5deea;border-radius:12px;padding:14px;font-size:15px;outline:none}
+    .inputrow input:focus{border-color:#16a34a;box-shadow:0 0 0 3px #16a34a20}
+    button{font:inherit;cursor:pointer}
+    button:focus-visible{outline:3px solid #86efac;outline-offset:3px}
+    .paste{border:0;border-radius:12px;background:#e7f7ec;color:#166534;padding:0 14px;font-weight:700}
+    .primary{width:100%;border:0;border-radius:12px;background:#16a34a;color:white;padding:15px;font-size:16px;font-weight:800;margin-top:12px}
+    .primary:hover{background:#15803d}
+    .notice{margin:15px 2px 0;color:#64748b;font-size:12px;line-height:1.55}
+    .result{display:none;margin-top:14px;padding:13px;border-radius:12px;background:#fff7ed;color:#9a3412;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+    .feature{border:1px solid #31445c;background:#17283d;border-radius:15px;padding:15px 12px;text-align:center}
+    .feature b{display:block;font-size:14px;margin:7px 0 4px}
+    .feature small{color:#aab9ca;line-height:1.4}
+    .ico{font-size:22px}
+    footer{text-align:center;color:#91a2b7;font-size:12px;margin-top:28px;line-height:1.6}
+    @media(max-width:480px){
+      .panel{padding:17px}
+      .inputrow{flex-wrap:wrap}
+      .inputrow input{flex-basis:100%}
+      .paste{padding:12px;flex:1}
+      .features{grid-template-columns:1fr}
+      .feature{display:flex;align-items:center;text-align:left;gap:10px}
+      .feature b{margin:0 0 3px}
+      .ico{width:34px}
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="brand">
+      <div class="logo" aria-hidden="true">▶</div>
+      <div><strong>ALL VIDEO DOWNLOADER</strong><small>Simple • Fast • Mobile friendly</small></div>
+    </header>
+
+    <section class="hero" aria-labelledby="main-title">
+      <span class="tag">YOUR VIDEO TOOLKIT</span>
+      <h1 id="main-title">Video link <span>यहाँ पेस्ट करें</span></h1>
+      <p>अपने वीडियो या डाउनलोड की अनुमति वाले वीडियो का लिंक डालें।</p>
+    </section>
+
+    <section class="panel" aria-label="Video link demo">
+      <div class="platforms" aria-label="Supported platform examples">
+        <span>▶ YouTube</span><span>◎ Instagram</span><span>f Facebook</span>
+      </div>
+
+      <label class="field-label" for="url">वीडियो लिंक</label>
+      <div class="inputrow">
+        <input id="url" type="url" placeholder="https:// वीडियो का लिंक पेस्ट करें" autocomplete="url" inputmode="url">
+        <button class="paste" id="paste" type="button">Paste link</button>
+      </div>
+      <button class="primary" id="continue" type="button">Continue</button>
+      <div class="result" id="result" role="status" aria-live="polite"></div>
+
+      <p class="notice">यह शुरुआती वेबसाइट डेमो है। यह पेज अपने आप YouTube, Instagram या Facebook से वीडियो डाउनलोड नहीं करता। केवल अपने वीडियो या जिन वीडियो को डाउनलोड करने की अनुमति है, उनके लिए संबंधित प्लेटफॉर्म के आधिकारिक डाउनलोड/एक्सपोर्ट विकल्प इस्तेमाल करें।</p>
+    </section>
+
+    <section class="features" aria-label="Website features">
+      <div class="feature"><span class="ico" aria-hidden="true">📱</span><div><b>Mobile friendly</b><small>मोबाइल पर आसान इस्तेमाल</small></div></div>
+      <div class="feature"><span class="ico" aria-hidden="true">🔗</span><div><b>Easy link paste</b><small>लिंक पेस्ट करना आसान</small></div></div>
+      <div class="feature"><span class="ico" aria-hidden="true">🛡️</span><div><b>Safer use</b><small>अधिकृत वीडियो के लिए</small></div></div>
+    </section>
+
+    <footer>© <span id="year"></span> All Video Downloader<br>Use only content you own or are authorized to download.</footer>
+  </main>
+
+  <script>
+    const input = document.getElementById('url');
+    const result = document.getElementById('result');
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function showMessage(message) {
+      result.textContent = message;
+      result.style.display = 'block';
+    }
+
+    document.getElementById('paste').addEventListener('click', async () => {
+      try {
+        if (!navigator.clipboard || !navigator.clipboard.readText) throw new Error('clipboard unavailable');
+        input.value = await navigator.clipboard.readText();
+        showMessage('लिंक पेस्ट हो गया। अब Continue दबाएँ।');
+      } catch {
+        input.focus();
+        showMessage('क्लिपबोर्ड अनुमति नहीं मिली। बॉक्स में देर तक दबाकर Paste चुनें।');
+      }
+    });
+
+    document.getElementById('continue').addEventListener('click', () => {
+      const value = input.value.trim();
+      if (!value) {
+        showMessage('पहले वीडियो लिंक पेस्ट करें।');
+        return;
+      }
+
+      try {
+        const parsed = new URL(value);
+        if (!['http:', 'https:'].includes(parsed.protocol)) throw new Error('invalid protocol');
+        showMessage('लिंक सही दिख रहा है। यह डेमो पेज डाउनलोड फाइल नहीं बनाता। अपने वीडियो के लिए संबंधित प्लेटफॉर्म का आधिकारिक डाउनलोड/एक्सपोर्ट विकल्प इस्तेमाल करें।');
+      } catch {
+        showMessage('कृपया सही http या https वीडियो लिंक डालें।');
+      }
+    });
+  </script>
+</body>
+</html>
